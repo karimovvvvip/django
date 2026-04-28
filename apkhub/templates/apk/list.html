@@ -1,0 +1,328 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}APKlar ro'yxati | APKHub ULTRA{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="relative overflow-hidden py-8 mb-8">
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10"></div>
+    <div class="container mx-auto px-4 relative">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 bg-pink-500/20 border border-pink-500/50 rounded-full px-5 py-2 mb-6">
+                <i class="fas fa-gamepad text-pink-400"></i>
+                <span class="text-sm font-semibold">50,000+ APK</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                Barcha <span class="gradient-text">APKlar</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Eng sifatli Android ilovalar va o'yinlar to'plami. Har kuni yangi APKlar qo'shiladi.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Filters Section -->
+    <div class="glass-card rounded-2xl p-6 mb-8">
+        <div class="flex flex-wrap justify-between items-center gap-4">
+            <!-- Category Filter -->
+            <div class="flex-1">
+                <h3 class="text-sm font-semibold mb-3 flex items-center gap-2">
+                    <i class="fas fa-th-large text-pink-400"></i> Kategoriyalar
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <a href="{% url 'apk_manager:list' %}"
+                       class="filter-btn {% if not current_category %}active{% endif %}">
+                        <i class="fas fa-th"></i> Hammasi
+                    </a>
+                    {% for cat in categories %}
+                    <a href="?category={{ cat.slug }}{% if mod_only %}&mod=true{% endif %}"
+                       class="filter-btn {% if current_category == cat.slug %}active{% endif %}">
+                        <i class="{{ cat.icon|default:'fas fa-gamepad' }}"></i> {{ cat.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Sort Options -->
+            <div>
+                <h3 class="text-sm font-semibold mb-3 flex items-center gap-2">
+                    <i class="fas fa-sort-amount-down text-purple-400"></i> Saralash
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <a href="?{% if current_category %}category={{ current_category }}&{% endif %}sort=-download_count" 
+                       class="sort-btn {% if sort_by == '-download_count' %}active{% endif %}">
+                        <i class="fas fa-download"></i> Ko'p yuklangan
+                    </a>
+                    <a href="?{% if current_category %}category={{ current_category }}&{% endif %}sort=-created_at" 
+                       class="sort-btn {% if sort_by == '-created_at' %}active{% endif %}">
+                        <i class="fas fa-clock"></i> Eng yangi
+                    </a>
+                    <a href="?{% if current_category %}category={{ current_category }}&{% endif %}sort=name" 
+                       class="sort-btn {% if sort_by == 'name' %}active{% endif %}">
+                        <i class="fas fa-sort-alpha-down"></i> A-Z
+                    </a>
+                    <a href="?{% if current_category %}category={{ current_category }}&{% endif %}mod=true" 
+                       class="sort-btn {% if mod_only %}active{% endif %}">
+                        <i class="fas fa-magic"></i> Faqat MOD
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Count -->
+        <div class="mt-4 pt-4 border-t border-white/10 text-sm text-gray-400">
+            <i class="fas fa-list-ul text-pink-400 mr-1"></i> 
+            Jami <span class="text-pink-400 font-semibold">{{ page_obj.paginator.count }}</span> ta APK topildi
+        </div>
+    </div>
+    
+    <!-- APKs Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for apk in page_obj %}
+        <div class="glass-card rounded-xl overflow-hidden group hover:scale-105 transition-all duration-300">
+            <a href="{% url 'apk_manager:detail' apk.slug %}">
+                <div class="relative h-48 overflow-hidden">
+                    {% if apk.icon %}
+                    <img src="{{ apk.icon.url }}" class="w-full h-full object-cover img-hover" alt="{{ apk.name }}">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-download text-6xl text-white/30"></i>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Badges -->
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        {% if apk.is_mod %}
+                        <span class="bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs px-2.5 py-1 rounded-full font-bold shadow-lg">
+                            <i class="fas fa-bolt"></i> MOD
+                        </span>
+                        {% endif %}
+                        {% if apk.is_featured %}
+                        <span class="bg-gradient-to-r from-yellow-500 to-orange-500 text-black text-xs px-2.5 py-1 rounded-full font-bold shadow-lg">
+                            <i class="fas fa-crown"></i> TOP
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    {% if apk.is_new %}
+                    <span class="absolute top-3 right-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white text-xs px-2.5 py-1 rounded-full font-bold shadow-lg">
+                        <i class="fas fa-sparkle"></i> YANGI
+                    </span>
+                    {% endif %}
+                    
+                    <!-- Download Count Overlay -->
+                    <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold">
+                        <i class="fas fa-download text-pink-400 mr-1"></i>
+                        {{ apk.download_count }}
+                    </div>
+                    
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
+                </div>
+                
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 line-clamp-1 group-hover:text-pink-400 transition">{{ apk.name }}</h3>
+                    
+                    <div class="flex items-center gap-3 text-xs text-gray-400 mb-2">
+                        <span><i class="fas fa-code-branch"></i> {{ apk.version }}</span>
+                        <span><i class="fas fa-hdd"></i> {{ apk.file_size }}</span>
+                        <span><i class="fas fa-android"></i> {{ apk.android_version|default:"5.0+" }}</span>
+                    </div>
+                    
+                    <p class="text-gray-400 text-sm line-clamp-2 mb-3">{{ apk.short_description|truncatechars:80 }}</p>
+                    
+                    <!-- Rating Stars -->
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="flex items-center gap-0.5">
+                            {% with rating=apk.rating|default:4.5 %}
+                            {% for i in "12345"|make_list %}
+                                {% if forloop.counter <= rating %}
+                                <i class="fas fa-star text-yellow-500 text-xs"></i>
+                                {% elif forloop.counter <= rating|add:"0.5" %}
+                                <i class="fas fa-star-half-alt text-yellow-500 text-xs"></i>
+                                {% else %}
+                                <i class="far fa-star text-gray-500 text-xs"></i>
+                                {% endif %}
+                            {% endfor %}
+                            {% endwith %}
+                        </div>
+                        <span class="text-xs text-gray-500">({{ apk.ratings.count|default:0 }})</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-gray-500">
+                            <i class="fas fa-calendar-alt text-pink-400"></i> {{ apk.created_at|date:"d.m.Y" }}
+                        </span>
+                        <a href="{% url 'apk_manager:detail' apk.slug %}" class="neon-btn px-4 py-1.5 rounded-lg text-sm font-semibold">
+                            <i class="fas fa-info-circle"></i> Batafsil
+                        </a>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-16">
+            <div class="w-32 h-32 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-inbox text-5xl text-pink-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Hech qanday APK topilmadi</h3>
+            <p class="text-gray-400 mb-6">Hozircha bu kategoriyada APKlar mavjud emas.</p>
+            <a href="{% url 'apk_manager:add' %}" class="neon-btn px-6 py-3 rounded-xl font-semibold inline-flex items-center gap-2">
+                <i class="fas fa-plus-circle"></i> Birinchi APK qo'shing
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Premium Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="flex justify-center mt-12">
+        <div class="flex items-center gap-2 bg-gray-800/50 rounded-2xl p-2 backdrop-blur-sm">
+            {% if page_obj.has_previous %}
+            <a href="?page=1{% if current_category %}&category={{ current_category }}{% endif %}{% if mod_only %}&mod=true{% endif %}" 
+               class="pagination-btn">
+                <i class="fas fa-angle-double-left"></i>
+            </a>
+            <a href="?page={{ page_obj.previous_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if mod_only %}&mod=true{% endif %}" 
+               class="pagination-btn">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+            {% endif %}
+            
+            <span class="px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-500 rounded-xl font-semibold">
+                {{ page_obj.number }}
+            </span>
+            
+            {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if current_category %}&category={{ current_category }}{% endif %}{% if mod_only %}&mod=true{% endif %}" 
+               class="pagination-btn">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if current_category %}&category={{ current_category }}{% endif %}{% if mod_only %}&mod=true{% endif %}" 
+               class="pagination-btn">
+                <i class="fas fa-angle-double-right"></i>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    /* Filter Buttons */
+    .filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    
+    .filter-btn:hover {
+        background: rgba(236, 72, 153, 0.2);
+        color: #f472b6;
+        transform: translateY(-2px);
+    }
+    
+    .filter-btn.active {
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        color: white;
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+    }
+    
+    /* Sort Buttons */
+    .sort-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    
+    .sort-btn:hover {
+        background: rgba(168, 85, 247, 0.2);
+        color: #c084fc;
+        transform: translateY(-2px);
+    }
+    
+    .sort-btn.active {
+        background: linear-gradient(135deg, #a855f7, #ec4899);
+        color: white;
+        box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+    }
+    
+    /* Pagination Buttons */
+    .pagination-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #9ca3af;
+        transition: all 0.3s ease;
+    }
+    
+    .pagination-btn:hover {
+        background: rgba(236, 72, 153, 0.2);
+        color: #f472b6;
+        transform: scale(1.05);
+    }
+    
+    /* Image Hover */
+    .img-hover {
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .group:hover .img-hover {
+        transform: scale(1.1);
+    }
+    
+    /* Line Clamp */
+    .line-clamp-1 {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+
+<script>
+    // Save filter state
+    document.querySelectorAll('.filter-btn, .sort-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            // Add loading effect
+            const grid = document.querySelector('.grid');
+            if (grid) {
+                grid.style.opacity = '0.5';
+                setTimeout(() => {
+                    grid.style.opacity = '1';
+                }, 300);
+            }
+        });
+    });
+</script>
+{% endblock %}

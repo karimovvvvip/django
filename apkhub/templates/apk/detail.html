@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ apk.name }} v{{ apk.version }} - Yuklab olish | APKHub ULTRA{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rating-star {
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .rating-star:hover {
+        transform: scale(1.2);
+    }
+    .screenshot-modal {
+        transition: all 0.3s ease;
+    }
+    .info-card {
+        background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(168, 85, 247, 0.05));
+        border: 1px solid rgba(236, 72, 153, 0.2);
+        transition: all 0.3s ease;
+    }
+    .info-card:hover {
+        border-color: rgba(236, 72, 153, 0.5);
+        transform: translateY(-3px);
+    }
+    .download-counter {
+        font-size: 2rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-8">
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-gray-400 mb-6">
+        <a href="{% url 'core:home' %}" class="hover:text-pink-400 transition">Bosh sahifa</a>
+        <i class="fas fa-chevron-right text-xs"></i>
+        <a href="{% url 'apk_manager:list' %}?category={{ apk.category.slug }}" class="hover:text-pink-400 transition">{{ apk.category.name }}</a>
+        <i class="fas fa-chevron-right text-xs"></i>
+        <span class="text-pink-400">{{ apk.name }}</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left Column - Main Info -->
+        <div class="lg:col-span-2">
+            <!-- App Header -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="relative">
+                        <div class="w-36 h-36 rounded-2xl overflow-hidden bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center shadow-lg shadow-pink-500/30">
+                            {% if apk.icon %}
+                            <img src="{{ apk.icon.url }}" alt="{{ apk.name }}" class="w-full h-full object-cover">
+                            {% else %}
+                            <i class="fas fa-download text-5xl text-white/50"></i>
+                            {% endif %}
+                        </div>
+                        {% if apk.is_mod %}
+                        <div class="absolute -top-2 -right-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs px-2 py-1 rounded-full font-bold shadow-lg">
+                            <i class="fas fa-bolt"></i> MOD
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex-1">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-2 gradient-text">{{ apk.name }}</h1>
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <span class="text-gray-400 text-sm"><i class="fas fa-code-branch text-pink-400"></i> Versiya {{ apk.version }}</span>
+                            <span class="text-gray-400 text-sm"><i class="fas fa-hdd text-purple-400"></i> {{ apk.file_size }}</span>
+                            <span class="text-gray-400 text-sm"><i class="fab fa-android text-green-400"></i> Android {{ apk.android_version|default:"5.0+" }}</span>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed">{{ apk.short_description }}</p>
+
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="bg-pink-500/20 text-pink-400 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-tag"></i> {{ apk.category.name }}
+                            </span>
+                            {% if apk.is_mod %}
+                            <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-magic"></i> MOD Versiya
+                            </span>
+                            {% endif %}
+                            <span class="bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-calendar-alt"></i> {{ apk.created_at|date:"d.m.Y" }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Description -->
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-align-left text-pink-400"></i> To'liq tavsif
+                </h2>
+                <div class="text-gray-300 leading-relaxed space-y-4">
+                    {{ apk.full_description|linebreaks }}
+                </div>
+            </div>
+
+            <!-- Screenshots Gallery -->
+            {% if apk.screenshot1 or apk.screenshot2 or apk.screenshot3 %}
+            <div class="glass-card rounded-2xl p-6 mb-6">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-images text-pink-400"></i> Skrinshotlar
+                </h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {% if apk.screenshot1 %}
+                    <div class="relative group cursor-pointer rounded-xl overflow-hidden" onclick="openModal('{{ apk.screenshot1.url }}')">
+                        <img src="{{ apk.screenshot1.url }}" class="w-full h-48 object-cover transition group-hover:scale-110 duration-300">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if apk.screenshot2 %}
+                    <div class="relative group cursor-pointer rounded-xl overflow-hidden" onclick="openModal('{{ apk.screenshot2.url }}')">
+                        <img src="{{ apk.screenshot2.url }}" class="w-full h-48 object-cover transition group-hover:scale-110 duration-300">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if apk.screenshot3 %}
+                    <div class="relative group cursor-pointer rounded-xl overflow-hidden" onclick="openModal('{{ apk.screenshot3.url }}')">
+                        <img src="{{ apk.screenshot3.url }}" class="w-full h-48 object-cover transition group-hover:scale-110 duration-300">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl"></i>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Comments Section -->
+            <div class="glass-card rounded-2xl p-6">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-comments text-pink-400"></i> Kommentariyalar ({{ comments|length }})
+                </h2>
+
+                {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'apk_manager:comment' apk.id %}" class="mb-6">
+                    {% csrf_token %}
+                    <div class="relative">
+                        <textarea name="text" rows="3" class="w-full bg-gray-800/50 border border-pink-500/30 rounded-xl p-4 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 transition" placeholder="Fikringizni yozing..."></textarea>
+                        <button type="submit" class="absolute bottom-4 right-4 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 px-4 py-2 rounded-lg text-sm font-semibold transition">
+                            <i class="fas fa-paper-plane"></i> Yuborish
+                        </button>
+                    </div>
+                </form>
+                {% else %}
+                <div class="text-center py-6 bg-gray-800/30 rounded-xl">
+                    <i class="fas fa-lock text-4xl text-gray-600 mb-2"></i>
+                    <p class="text-gray-400">Kommentariya qoldirish uchun <a href="{% url 'accounts:login' %}" class="text-pink-400 hover:underline">kiring</a></p>
+                </div>
+                {% endif %}
+
+                <div class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                    {% for comment in comments %}
+                    <div class="border-b border-gray-700 pb-4 hover:bg-gray-800/30 p-3 rounded-xl transition">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-white text-xs"></i>
+                            </div>
+                            <span class="font-semibold">{{ comment.user.first_name|default:comment.user.username }}</span>
+                            <span class="text-gray-500 text-xs">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                        <p class="text-gray-300 pl-11">{{ comment.text }}</p>
+                    </div>
+                    {% empty %}
+                    <div class="text-center py-8">
+                        <i class="fas fa-comment-slash text-4xl text-gray-600 mb-2"></i>
+                        <p class="text-gray-500">Hozircha kommentariyalar yo'q. Birinchi bo'ling!</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Download & Info -->
+        <div class="lg:col-span-1">
+            <!-- Download Card -->
+            <div class="glass-card rounded-2xl p-6 sticky top-24">
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg shadow-pink-500/50 animate-pulse">
+                        <i class="fas fa-download text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text">Yuklab olish</h3>
+                    <p class="text-gray-400 text-sm">Telegram orqali tez va xavfsiz</p>
+                </div>
+
+                <button class="download-btn w-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-center py-3 rounded-xl font-semibold transition transform hover:scale-105 mb-4 flex items-center justify-center gap-2"
+                        data-url="{{ apk.download_url }}" data-name="{{ apk.name }}">
+                    <i class="fab fa-telegram text-xl"></i> Telegram orqali yuklab olish
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="text-center mb-4">
+                    <p class="text-3xl font-bold download-counter">{{ apk.download_count }}</p>
+                    <p class="text-gray-400 text-sm"><i class="fas fa-download text-pink-400"></i> marta yuklab olingan</p>
+                    <p class="text-gray-400 text-sm mt-1"><i class="fas fa-eye text-purple-400"></i> {{ apk.view_count }} marta ko'rilgan</p>
+                </div>
+
+                <hr class="border-gray-700 my-4">
+
+                <!-- Info Cards -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="info-card rounded-xl p-3 text-center">
+                        <i class="fas fa-code-branch text-pink-400 text-lg"></i>
+                        <p class="text-xs text-gray-400 mt-1">Versiya</p>
+                        <p class="font-semibold">{{ apk.version }}</p>
+                    </div>
+                    <div class="info-card rounded-xl p-3 text-center">
+                        <i class="fas fa-hdd text-purple-400 text-lg"></i>
+                        <p class="text-xs text-gray-400 mt-1">Hajmi</p>
+                        <p class="font-semibold">{{ apk.file_size }}</p>
+                    </div>
+                    <div class="info-card rounded-xl p-3 text-center">
+                        <i class="fab fa-android text-green-400 text-lg"></i>
+                        <p class="text-xs text-gray-400 mt-1">Android</p>
+                        <p class="font-semibold">{{ apk.android_version|default:"5.0+" }}</p>
+                    </div>
+                    <div class="info-card rounded-xl p-3 text-center">
+                        <i class="fas fa-calendar-alt text-yellow-400 text-lg"></i>
+                        <p class="text-xs text-gray-400 mt-1">Qo'shilgan</p>
+                        <p class="font-semibold text-sm">{{ apk.created_at|date:"d.m.Y" }}</p>
+                    </div>
+                </div>
+
+                <hr class="border-gray-700 my-4">
+
+                <!-- Rating Section -->
+                <div class="text-center">
+                    <p class="text-sm text-gray-400 mb-2">Foydalanuvchi reytingi</p>
+                    <div class="flex justify-center gap-1 text-2xl mb-2">
+                        {% with avg=avg_rating|default:0 %}
+                        {% for i in "12345"|make_list %}
+                            {% if forloop.counter <= avg %}
+                            <i class="fas fa-star text-yellow-500"></i>
+                            {% elif forloop.counter <= avg|add:"0.5" %}
+                            <i class="fas fa-star-half-alt text-yellow-500"></i>
+                            {% else %}
+                            <i class="far fa-star text-gray-500"></i>
+                            {% endif %}
+                        {% endfor %}
+                        {% endwith %}
+                    </div>
+                    <p class="text-sm text-gray-400">{{ ratings_count|default:0 }} ta baho</p>
+
+                    {% if user.is_authenticated %}
+                    <div class="mt-4">
+                        <p class="text-sm text-gray-400 mb-2">Sizning bahongiz:</p>
+                        <div class="flex justify-center gap-3">
+                            {% for score in "12345"|make_list %}
+                            <form method="POST" action="{% url 'apk_manager:rate' apk.id %}" class="inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="score" value="{{ forloop.counter }}">
+                                <button type="submit" class="rating-star transition transform hover:scale-125">
+                                    {% if user_rating and user_rating.score >= forloop.counter %}
+                                    <i class="fas fa-star text-yellow-500 text-2xl"></i>
+                                    {% else %}
+                                    <i class="far fa-star text-gray-500 text-2xl hover:text-yellow-500"></i>
+                                    {% endif %}
+                                </button>
+                            </form>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Favorite Button -->
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:toggle_favorite' apk.id %}" class="block text-center mt-4 text-gray-400 hover:text-red-500 transition py-2 rounded-xl">
+                    {% if is_favorite %}
+                    <i class="fas fa-heart text-red-500 mr-2"></i> Sevimlilardan o'chirish
+                    {% else %}
+                    <i class="far fa-heart mr-2"></i> Sevimlilarga qo'shish
+                    {% endif %}
+                </a>
+                {% endif %}
+
+                <!-- Share Section -->
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                    <p class="text-sm text-gray-400 text-center mb-3">Ulashish:</p>
+                    <div class="flex justify-center gap-3">
+                        <a href="https://t.me/share/url?url={{ request.build_absolute_uri }}&text={{ apk.name }}" target="_blank" class="w-9 h-9 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-telegram text-blue-400"></i>
+                        </a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="w-9 h-9 bg-blue-600/20 rounded-full flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f text-blue-500"></i>
+                        </a>
+                        <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ apk.name }}" target="_blank" class="w-9 h-9 bg-black/20 rounded-full flex items-center justify-center hover:bg-black transition">
+                            <i class="fab fa-twitter text-gray-400"></i>
+                        </a>
+                        <button onclick="copyToClipboard('{{ request.build_absolute_uri }}')" class="w-9 h-9 bg-gray-700/50 rounded-full flex items-center justify-center hover:bg-gray-600 transition">
+                            <i class="fas fa-link text-gray-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related APKs -->
+    {% if related_apks %}
+    <div class="mt-12">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-link text-pink-400"></i> O'xshash APKlar
+            </h2>
+            <a href="{% url 'apk_manager:list' %}?category={{ apk.category.slug }}" class="text-pink-400 hover:text-pink-300 text-sm">Hammasini ko'rish →</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            {% for related in related_apks %}
+            <a href="{% url 'apk_manager:detail' related.slug %}" class="glass-card p-3 text-center group hover:scale-105 transition">
+                <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden mb-2">
+                    {% if related.icon %}
+                    <img src="{{ related.icon.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-download text-white text-xl"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <h4 class="font-semibold text-sm group-hover:text-pink-400 transition line-clamp-1">{{ related.name }}</h4>
+                <p class="text-xs text-gray-500">{{ related.version }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="fixed inset-0 bg-black/90 z-[1000] hidden items-center justify-center" onclick="closeModal()">
+    <div class="relative max-w-4xl mx-4">
+        <img id="modalImage" src="" alt="Full size" class="w-full h-auto rounded-2xl">
+        <button onclick="closeModal()" class="absolute -top-10 right-0 text-white text-2xl hover:text-pink-400 transition">
+            <i class="fas fa-times-circle"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    function openModal(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modalImg.src = src;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    // Download button handler
+    document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const url = this.getAttribute('data-url');
+            const name = this.getAttribute('data-name');
+            if (url && url !== 'None') {
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuklanmoqda...';
+                this.disabled = true;
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                    this.innerHTML = originalHTML;
+                    this.disabled = false;
+                }, 500);
+            } else {
+                alert('❌ Download link mavjud emas!');
+            }
+        });
+    });
+
+    // Copy to clipboard
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            showToast('✅ Link nusxalandi!', 'success');
+        });
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+</script>
+{% endblock %}

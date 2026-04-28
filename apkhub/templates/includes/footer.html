@@ -1,0 +1,409 @@
+<footer class="relative mt-32 overflow-hidden">
+    <!-- Animated Gradient Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900 to-pink-900 animate-gradient"></div>
+
+    <!-- Floating Particles -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+    </div>
+
+    <!-- Glow Effect -->
+    <div class="absolute -top-20 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-pink-500/30 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 container mx-auto px-4 py-16">
+        <!-- Main Footer Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+
+            <!-- Brand Section with Stats -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3 group">
+                    <div class="w-14 h-14 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 rounded-2xl flex items-center justify-center transform group-hover:rotate-12 transition duration-500 shadow-lg shadow-pink-500/50">
+                        <i class="fas fa-download text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">APKHub</span>
+                        <span class="block text-xs text-pink-400 animate-pulse">⚡ ULTRA PREMIUM ⚡</span>
+                    </div>
+                </div>
+
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    🌟 50,000+ Android ilovalar va o'yinlar<br>
+                    🚀 100% Xavfsiz yuklab olish<br>
+                    💎 Kunlik 100+ yangi APK qo'shiladi<br>
+                    🏆 1,000,000+ muvaffaqiyatli yuklab olishlar
+                </p>
+
+                <!-- Animated Stats -->
+                <div class="grid grid-cols-3 gap-3 pt-4">
+                    <div class="text-center p-3 bg-white/5 rounded-xl backdrop-blur-sm hover:bg-white/10 transition">
+                        <div class="text-2xl font-bold text-pink-400 counter" data-target="50000">0</div>
+                        <div class="text-xs text-gray-400">APKlar</div>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-xl backdrop-blur-sm hover:bg-white/10 transition">
+                        <div class="text-2xl font-bold text-purple-400 counter" data-target="1000000">0</div>
+                        <div class="text-xs text-gray-400">Yuklab olishlar</div>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-xl backdrop-blur-sm hover:bg-white/10 transition">
+                        <div class="text-2xl font-bold text-indigo-400 counter" data-target="50000">0</div>
+                        <div class="text-xs text-gray-400">Foydalanuvchilar</div>
+                    </div>
+                </div>
+
+                <!-- Social Links with Hover Effects -->
+                <div class="flex space-x-3 pt-4">
+                    <a href="#" class="social-icon telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon github"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-icon discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Categories with Icons -->
+            <div>
+                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-th-large text-white text-sm"></i>
+                    </span>
+                    <span class="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Kategoriyalar</span>
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="{% url 'apk_manager:list' %}?category=action" class="category-link group">
+                        <i class="fas fa-bolt text-pink-400 group-hover:scale-110 transition"></i>
+                        <span>Action o'yinlar</span>
+                        <span class="text-xs text-gray-500">230+</span>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}?category=racing" class="category-link group">
+                        <i class="fas fa-car text-purple-400 group-hover:scale-110 transition"></i>
+                        <span>Racing o'yinlar</span>
+                        <span class="text-xs text-gray-500">180+</span>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}?mod=true" class="category-link group">
+                        <i class="fas fa-magic text-indigo-400 group-hover:scale-110 transition"></i>
+                        <span>MOD APKlar</span>
+                        <span class="text-xs text-gray-500">500+</span>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}?category=offline" class="category-link group">
+                        <i class="fas fa-wifi-slash text-pink-400 group-hover:scale-110 transition"></i>
+                        <span>Offline o'yinlar</span>
+                        <span class="text-xs text-gray-500">320+</span>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}?category=rpg" class="category-link group">
+                        <i class="fas fa-dragon text-purple-400 group-hover:scale-110 transition"></i>
+                        <span>RPG o'yinlar</span>
+                        <span class="text-xs text-gray-500">150+</span>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}?category=strategy" class="category-link group">
+                        <i class="fas fa-chess text-indigo-400 group-hover:scale-110 transition"></i>
+                        <span>Strategy o'yinlar</span>
+                        <span class="text-xs text-gray-500">120+</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links with Hover Effects -->
+            <div>
+                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-link text-white text-sm"></i>
+                    </span>
+                    <span class="bg-gradient-to-r from-purple-500 to-indigo-500 bg-clip-text text-transparent">Foydali linklar</span>
+                </h3>
+                <div class="space-y-3">
+                    <a href="{% url 'core:home' %}" class="quick-link">
+                        <i class="fas fa-home"></i>
+                        <span>Bosh sahifa</span>
+                        <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                    </a>
+                    <a href="{% url 'apk_manager:list' %}" class="quick-link">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Barcha APKlar</span>
+                        <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Blog</span>
+                        <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Yordam</span>
+                        <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-star"></i>
+                        <span>FAQ</span>
+                        <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact & Newsletter -->
+            <div>
+                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 bg-gradient-to-r from-indigo-500 to-pink-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-envelope text-white text-sm"></i>
+                    </span>
+                    <span class="bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent">Kontakt</span>
+                </h3>
+
+                <div class="space-y-4 mb-6">
+                    <div class="contact-item">
+                        <div class="w-10 h-10 bg-pink-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fab fa-telegram text-pink-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Telegram</p>
+                            <p class="text-sm font-semibold">@apkhub_support</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-envelope text-purple-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Email</p>
+                            <p class="text-sm font-semibold">support@apkhub.uz</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-indigo-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500">Xavfsizlik</p>
+                            <p class="text-sm font-semibold text-green-400">100% Ishonchli</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Subscription -->
+                <div class="mt-6">
+                    <h4 class="text-sm font-semibold mb-3">📧 Yangiliklardan xabardor bo'ling</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Email manzilingiz"
+                               class="flex-1 bg-white/10 border border-white/20 rounded-l-xl px-4 py-2 text-sm focus:outline-none focus:border-pink-500">
+                        <button class="bg-gradient-to-r from-pink-500 to-purple-500 px-4 py-2 rounded-r-xl hover:scale-105 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Divider with Animation -->
+        <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-white/10"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="w-12 h-12 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 rounded-full flex items-center justify-center animate-pulse">
+                    <i class="fas fa-download text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#" class="text-gray-400 hover:text-pink-400 transition text-xs">Maxfiylik siyosati</a>
+                <span class="text-gray-600">•</span>
+                <a href="#" class="text-gray-400 hover:text-pink-400 transition text-xs">Foydalanish shartlari</a>
+                <span class="text-gray-600">•</span>
+                <a href="#" class="text-gray-400 hover:text-pink-400 transition text-xs">DMCA</a>
+                <span class="text-gray-600">•</span>
+                <a href="#" class="text-gray-400 hover:text-pink-400 transition text-xs">Cookie siyosati</a>
+            </div>
+
+            <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1">
+                    <i class="fas fa-database text-pink-400"></i>
+                    <span class="text-gray-400">{{ apk_count|default:"10,000+" }} ta APK</span>
+                </span>
+                <span class="flex items-center gap-1">
+                    <i class="fas fa-users text-purple-400"></i>
+                    <span class="text-gray-400">50K+ foydalanuvchi</span>
+                </span>
+                <span class="flex items-center gap-1">
+                    <i class="fas fa-download text-indigo-400"></i>
+                    <span class="text-gray-400">1M+ yuklab olishlar</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="text-center mt-8 pt-6 border-t border-white/5">
+            <p class="text-gray-500 text-xs">
+                © 2025 APKHub Ultra Premium. Barcha huquqlar himoyalangan.
+                <span class="bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">Made with ❤️ for Android community</span>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* Animated Gradient */
+    @keyframes gradient {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient 6s ease infinite;
+    }
+
+    /* Floating Particles */
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: float 20s infinite linear;
+    }
+    .particle-1 { top: 10%; left: 5%; animation-duration: 25s; }
+    .particle-2 { top: 30%; right: 8%; animation-duration: 18s; width: 6px; height: 6px; }
+    .particle-3 { bottom: 20%; left: 15%; animation-duration: 22s; width: 3px; height: 3px; }
+    .particle-4 { top: 60%; right: 20%; animation-duration: 30s; width: 5px; height: 5px; }
+    .particle-5 { bottom: 40%; left: 40%; animation-duration: 28s; }
+
+    @keyframes float {
+        from { transform: translateY(100vh) translateX(0); opacity: 0; }
+        10% { opacity: 0.5; }
+        90% { opacity: 0.5; }
+        to { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    /* Social Icons */
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+    }
+    .social-icon:hover {
+        transform: translateY(-5px) scale(1.1);
+    }
+    .telegram:hover { background: #0088cc; box-shadow: 0 0 20px #0088cc; }
+    .instagram:hover { background: #e4405f; box-shadow: 0 0 20px #e4405f; }
+    .github:hover { background: #333; box-shadow: 0 0 20px #333; }
+    .discord:hover { background: #5865f2; box-shadow: 0 0 20px #5865f2; }
+    .youtube:hover { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+    .tiktok:hover { background: #000; box-shadow: 0 0 20px #69c9d0; }
+
+    /* Category Links */
+    .category-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        font-size: 14px;
+        color: #d1d5db;
+    }
+    .category-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(5px);
+        color: white;
+    }
+
+    /* Quick Links */
+    .quick-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        color: #d1d5db;
+        font-size: 14px;
+    }
+    .quick-link:hover {
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateX(8px);
+        color: #f472b6;
+    }
+
+    /* Contact Items */
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+    .contact-item:hover {
+        background: rgba(255, 255, 255, 0.03);
+        transform: translateX(5px);
+    }
+
+    /* Counter Animation */
+    @keyframes countUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Animation */
+    .counter {
+        animation: countUp 0.6s ease-out;
+    }
+</style>
+
+<script>
+    // Counter Animation on Scroll
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        let count = 0;
+        const increment = target / speed;
+
+        const updateCount = () => {
+            count += increment;
+            if (count < target) {
+                counter.innerText = Math.ceil(count).toLocaleString();
+                setTimeout(updateCount, 10);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        };
+        updateCount();
+    };
+
+    // Intersection Observer for counters
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => observer.observe(counter));
+
+    // Newsletter button handler
+    document.querySelector('.bg-gradient-to-r.from-pink-500.to-purple-500')?.addEventListener('click', function() {
+        const email = this.previousElementSibling.value;
+        if (email && email.includes('@')) {
+            alert(`✅ Rahmat! ${email} manzilingizga yangiliklarni yuboramiz.`);
+            this.previousElementSibling.value = '';
+        } else {
+            alert('❌ Iltimos, to\'g\'ri email manzil kiriting!');
+        }
+    });
+</script>

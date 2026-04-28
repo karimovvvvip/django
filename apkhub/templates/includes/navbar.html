@@ -1,0 +1,313 @@
+{% load static %}
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-black/40 backdrop-blur-xl border-b border-pink-500/30 transition-all duration-300">
+    <div class="container mx-auto px-4 py-3">
+        <div class="flex flex-wrap justify-between items-center">
+
+            <!-- Logo with Neon Effect -->
+            <a href="{% url 'core:home' %}" class="flex items-center space-x-3 group">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-pink-500 rounded-xl blur-lg opacity-50 group-hover:opacity-100 transition duration-500"></div>
+                    <div class="relative w-12 h-12 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-12 transition duration-500 shadow-lg shadow-pink-500/50">
+                        <i class="fas fa-download text-white text-xl"></i>
+                    </div>
+                </div>
+                <div class="relative">
+                    <span class="text-2xl font-black bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent animate-pulse">APKHub</span>
+                    <span class="absolute -top-2 -right-6 text-[8px] bg-pink-500 text-white px-1.5 py-0.5 rounded-full animate-bounce">ULTRA</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation with Glow Effects -->
+            <div class="hidden lg:flex items-center space-x-1">
+                <a href="{% url 'core:home' %}" class="nav-link">
+                    <i class="fas fa-home mr-2"></i> Bosh sahifa
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="{% url 'apk_manager:list' %}" class="nav-link">
+                    <i class="fas fa-gamepad mr-2"></i> O'yinlar
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="{% url 'apk_manager:list' %}?mod=true" class="nav-link">
+                    <i class="fas fa-bolt mr-2"></i> MODlar
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="{% url 'apk_manager:list' %}?category=offline" class="nav-link">
+                    <i class="fas fa-wifi-slash mr-2"></i> Offline
+                    <span class="nav-glow"></span>
+                </a>
+                {% if user.is_staff %}
+                <a href="{% url 'apk_manager:add' %}" class="nav-link bg-green-500/10 border border-green-500/30">
+                    <i class="fas fa-plus-circle mr-2 text-green-400"></i> Qo'shish
+                    <span class="nav-glow"></span>
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- Premium Search Bar -->
+            <form action="{% url 'core:search' %}" method="GET" class="hidden lg:block w-96">
+                <div class="relative group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full blur opacity-0 group-hover:opacity-50 transition duration-500"></div>
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-pink-400 transition z-10"></i>
+                        <input type="text" name="q" placeholder="50,000+ APK ichidan qidirish..."
+                               class="w-full bg-gray-900/50 border border-pink-500/30 rounded-full py-2.5 pl-12 pr-4 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 transition text-white placeholder-gray-500">
+                        <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-xs text-gray-500 hidden lg:block">
+                            <kbd class="px-2 py-1 bg-gray-800 rounded-md text-[10px]">⌘K</kbd>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Right Menu -->
+            <div class="flex items-center space-x-3">
+
+                <!-- Theme Toggle with Animation -->
+                <button onclick="toggleTheme()" class="theme-toggle-btn">
+                    <i class="fas fa-moon text-yellow-400 dark:hidden block text-lg"></i>
+                    <i class="fas fa-sun text-orange-400 hidden dark:block text-lg"></i>
+                </button>
+
+                <!-- Notification Bell -->
+                <div class="relative group">
+                    <button class="w-9 h-9 rounded-full bg-gray-800/50 hover:bg-pink-500/20 transition flex items-center justify-center">
+                        <i class="fas fa-bell text-gray-300 group-hover:text-pink-400 transition"></i>
+                    </button>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center shadow-lg">
+                    <i class="fas fa-bars text-white text-lg"></i>
+                </button>
+
+                {% if user.is_authenticated %}
+                <!-- Premium User Dropdown -->
+                <div class="relative group">
+                    <button class="flex items-center space-x-2 bg-gradient-to-r from-pink-500/20 to-purple-500/20 border border-pink-500/30 rounded-full px-3 py-1.5 hover:border-pink-500 transition">
+                        <div class="w-7 h-7 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-xs"></i>
+                        </div>
+                        <span class="text-gray-300 text-sm font-medium">{{ user.first_name|default:user.username }}</span>
+                        <i class="fas fa-chevron-down text-gray-500 text-xs group-hover:rotate-180 transition duration-300"></i>
+                    </button>
+                    <div class="absolute right-0 mt-3 w-64 bg-gray-900/95 backdrop-blur-xl rounded-2xl border border-pink-500/30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 shadow-2xl">
+                        <div class="p-3 border-b border-pink-500/20">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-white">{{ user.first_name|default:user.username }}</p>
+                                    <p class="text-xs text-gray-400">{{ user.email }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <a href="{% url 'accounts:profile' %}" class="dropdown-item">
+                                <i class="fas fa-user w-5 text-pink-400"></i> Profil
+                                <i class="fas fa-arrow-right text-xs opacity-0 group-hover:opacity-100 transition"></i>
+                            </a>
+                            <a href="{% url 'accounts:profile' %}" class="dropdown-item">
+                                <i class="fas fa-heart w-5 text-red-400"></i> Sevimlilar
+                                <span class="ml-auto text-xs bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full">3</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <i class="fas fa-download w-5 text-green-400"></i> Yuklab olishlar
+                            </a>
+                            <hr class="border-pink-500/20 my-2">
+                            <a href="{% url 'accounts:logout' %}" class="dropdown-item text-red-400">
+                                <i class="fas fa-sign-out-alt w-5"></i> Chiqish
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="hidden lg:flex items-center gap-2">
+                    <a href="{% url 'accounts:login' %}" class="px-5 py-2 rounded-full border border-pink-500 text-pink-400 hover:bg-pink-500/20 transition">
+                        <i class="fas fa-sign-in-alt"></i> Kirish
+                    </a>
+                    <a href="{% url 'accounts:register' %}" class="px-5 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 transition shadow-lg shadow-pink-500/30">
+                        <i class="fas fa-user-plus"></i> Ro'yxat
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Mobile Menu Premium -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 pt-4 border-t border-pink-500/20">
+            <div class="flex flex-col space-y-3">
+                <form action="{% url 'core:search' %}" method="GET" class="w-full">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" name="q" placeholder="Qidirish..." class="w-full bg-gray-800/50 border border-pink-500/30 rounded-full py-2 pl-10 pr-4 focus:outline-none focus:border-pink-500 text-white">
+                    </div>
+                </form>
+                <a href="{% url 'core:home' %}" class="mobile-nav-link"><i class="fas fa-home mr-2"></i> Bosh sahifa</a>
+                <a href="{% url 'apk_manager:list' %}" class="mobile-nav-link"><i class="fas fa-gamepad mr-2"></i> O'yinlar</a>
+                <a href="{% url 'apk_manager:list' %}?mod=true" class="mobile-nav-link"><i class="fas fa-bolt mr-2 text-green-400"></i> MODlar</a>
+                <a href="{% url 'apk_manager:list' %}?category=offline" class="mobile-nav-link"><i class="fas fa-wifi-slash mr-2"></i> Offline o'yinlar</a>
+                {% if user.is_staff %}
+                <a href="{% url 'apk_manager:add' %}" class="mobile-nav-link"><i class="fas fa-plus-circle mr-2 text-green-400"></i> APK qo'shish</a>
+                {% endif %}
+                {% if not user.is_authenticated %}
+                <div class="flex gap-2 pt-2">
+                    <a href="{% url 'accounts:login' %}" class="flex-1 text-center px-4 py-2 rounded-full border border-pink-500 text-pink-400">Kirish</a>
+                    <a href="{% url 'accounts:register' %}" class="flex-1 text-center px-4 py-2 rounded-full bg-gradient-to-r from-pink-500 to-purple-500">Ro'yxat</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Spacer for fixed navbar -->
+<div class="h-20"></div>
+
+<style>
+    /* Navbar Styles */
+    .nav-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 12px;
+        color: #d1d5db;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .nav-link:hover {
+        color: #f472b6;
+        background: rgba(244, 114, 182, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .nav-glow {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #ec4899, #a855f7, #ec4899);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+
+    .nav-link:hover .nav-glow {
+        width: 70%;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle-btn {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .theme-toggle-btn:hover {
+        background: rgba(236, 72, 153, 0.2);
+        transform: scale(1.1);
+    }
+
+    .theme-toggle-btn::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(236,72,153,0.3), transparent);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .theme-toggle-btn:hover::before {
+        opacity: 1;
+    }
+
+    /* Dropdown Items */
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        color: #d1d5db;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+        background: rgba(244, 114, 182, 0.1);
+        transform: translateX(5px);
+        color: #f472b6;
+    }
+
+    /* Mobile Nav Links */
+    .mobile-nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        color: #d1d5db;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav-link:hover {
+        background: rgba(244, 114, 182, 0.1);
+        color: #f472b6;
+        transform: translateX(8px);
+    }
+
+    /* Search KBD style */
+    kbd {
+        font-family: monospace;
+        background: #1f2937;
+        border-radius: 6px;
+        padding: 2px 6px;
+        font-size: 10px;
+        color: #9ca3af;
+    }
+</style>
+
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        if (menu) {
+            menu.classList.toggle('hidden');
+        }
+    }
+
+    // Keyboard shortcut for search (Ctrl+K or Cmd+K)
+    document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            const searchInput = document.querySelector('input[name="q"]');
+            if (searchInput) {
+                searchInput.focus();
+                searchInput.select();
+            }
+        }
+    });
+
+    // Close mobile menu on window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 1024) {
+            const menu = document.getElementById('mobile-menu');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+            }
+        }
+    });
+</script>

@@ -1,0 +1,475 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}APK Qo'shish | APKHub ULTRA Admin{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="relative overflow-hidden py-8 mb-8">
+    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-indigo-500/10"></div>
+    <div class="container mx-auto px-4 relative">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 bg-pink-500/20 border border-pink-500/50 rounded-full px-5 py-2 mb-6">
+                <i class="fas fa-crown text-yellow-400"></i>
+                <span class="text-sm font-semibold">Admin Panel | Yangi APK qo'shish</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                <span class="gradient-text">Yangi APK</span> qo'shish
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">
+                Quyidagi formani to'ldirib, yangi ilova yoki o'yinni saytga qo'shing.
+                Barcha maydonlarni to'ldirish tavsiya etiladi.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Progress Steps -->
+        <div class="flex justify-between mb-8 px-4">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <span class="step-text">Asosiy</span>
+            </div>
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <span class="step-text">Tavsif</span>
+            </div>
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <span class="step-text">Rasmlar</span>
+            </div>
+            <div class="step" data-step="4">
+                <div class="step-circle">4</div>
+                <span class="step-text">Yakun</span>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="glass-card rounded-2xl p-8 md:p-10">
+            <form method="POST" enctype="multipart/form-data" id="apkForm" class="space-y-6">
+                {% csrf_token %}
+
+                <!-- Step 1: Basic Info -->
+                <div class="form-step" data-step="1">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-pink-400"></i>
+                        Asosiy ma'lumotlar
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-tag text-pink-400 mr-1"></i> APK nomi <span class="text-pink-400">*</span>
+                            </label>
+                            {{ form.name }}
+                            <p class="text-gray-500 text-xs mt-1">Misol: Shadow Fight 2, Asphalt 9</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-th-large text-purple-400 mr-1"></i> Kategoriya <span class="text-pink-400">*</span>
+                            </label>
+                            {{ form.category }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-code-branch text-indigo-400 mr-1"></i> Versiya
+                            </label>
+                            {{ form.version }}
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-hdd text-green-400 mr-1"></i> Fayl hajmi
+                            </label>
+                            {{ form.file_size }}
+                            <p class="text-gray-500 text-xs mt-1">Misol: 45 MB, 1.2 GB</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fab fa-android text-green-400 mr-1"></i> Android versiya
+                            </label>
+                            {{ form.android_version }}
+                            <p class="text-gray-500 text-xs mt-1">Misol: 5.0+, 8.0+</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fab fa-telegram text-blue-400 mr-1"></i> Telegram linki <span class="text-pink-400">*</span>
+                            </label>
+                            {{ form.download_url }}
+                            <p class="text-gray-500 text-xs mt-1">Misol: https://t.me/your_channel/123</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end mt-6">
+                        <button type="button" class="next-step neon-btn px-6 py-2 rounded-lg font-semibold">
+                            Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Description -->
+                <div class="form-step hidden" data-step="2">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-align-left text-pink-400"></i>
+                        Tavsif
+                    </h2>
+
+                    <div class="input-group">
+                        <label class="block text-sm font-medium mb-2">
+                            <i class="fas fa-quote-left text-yellow-400 mr-1"></i> Qisqa tavsif
+                        </label>
+                        {{ form.short_description }}
+                        <p class="text-gray-500 text-xs mt-1">Maksimum 300 belgi. O'yin haqida qisqacha ma'lumot.</p>
+                    </div>
+
+                    <div class="input-group mt-6">
+                        <label class="block text-sm font-medium mb-2">
+                            <i class="fas fa-align-justify text-purple-400 mr-1"></i> To'liq tavsif
+                        </label>
+                        {{ form.full_description }}
+                        <p class="text-gray-500 text-xs mt-1">Batafsil ma'lumot, xususiyatlar, qanday o'ynash va hk.</p>
+                    </div>
+
+                    <div class="flex justify-between mt-6">
+                        <button type="button" class="prev-step bg-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Orqaga
+                        </button>
+                        <button type="button" class="next-step neon-btn px-6 py-2 rounded-lg font-semibold">
+                            Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Images -->
+                <div class="form-step hidden" data-step="3">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-images text-pink-400"></i>
+                        Rasmlar
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-image text-orange-400 mr-1"></i> Ikona (rasm)
+                            </label>
+                            <div class="image-upload-area" id="iconUpload">
+                                <div class="upload-preview hidden" id="iconPreview"></div>
+                                {{ form.icon }}
+                                <p class="text-gray-500 text-xs mt-2">PNG, JPG, WEBP (maks: 5MB). 500x500 o'lcham tavsiya etiladi.</p>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-camera text-green-400 mr-1"></i> Skrinshot 1
+                            </label>
+                            {{ form.screenshot1 }}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-camera text-blue-400 mr-1"></i> Skrinshot 2
+                            </label>
+                            {{ form.screenshot2 }}
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block text-sm font-medium mb-2">
+                                <i class="fas fa-camera text-purple-400 mr-1"></i> Skrinshot 3
+                            </label>
+                            {{ form.screenshot3 }}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between mt-6">
+                        <button type="button" class="prev-step bg-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Orqaga
+                        </button>
+                        <button type="button" class="next-step neon-btn px-6 py-2 rounded-lg font-semibold">
+                            Keyingi <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Final Options -->
+                <div class="form-step hidden" data-step="4">
+                    <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fas fa-check-circle text-pink-400"></i>
+                        Yakuniy sozlamalar
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card p-4">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                {{ form.is_mod }}
+                                <div>
+                                    <span class="font-semibold">MOD versiya</span>
+                                    <p class="text-gray-500 text-xs">Cheksiz pul, ochiq xarakteristikalar</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="glass-card p-4">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                {{ form.is_featured }}
+                                <div>
+                                    <span class="font-semibold">Tavsiya etilgan</span>
+                                    <p class="text-gray-500 text-xs">Bosh sahifada tavsiya qilinadi</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="glass-card p-4 mt-6 bg-gradient-to-r from-pink-500/10 to-purple-500/10">
+                        <h3 class="font-semibold mb-3"><i class="fas fa-list-check text-pink-400 mr-2"></i> Tekshiruv</h3>
+                        <div class="space-y-2 text-sm" id="formSummary"></div>
+                    </div>
+
+                    <div class="flex justify-between mt-6">
+                        <button type="button" class="prev-step bg-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            <i class="fas fa-arrow-left mr-2"></i> Orqaga
+                        </button>
+                        <button type="submit" class="bg-gradient-to-r from-pink-500 to-purple-500 px-8 py-2 rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition">
+                            <i class="fas fa-save"></i> Saqlash
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Help Section -->
+        <div class="mt-8 text-center">
+            <p class="text-gray-500 text-sm">
+                <i class="fas fa-question-circle text-pink-400 mr-1"></i>
+                Yordam kerakmi? <a href="#" class="text-pink-400 hover:underline">Telegram yordam</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Form Styles */
+    .input-group input, .input-group select, .input-group textarea {
+        width: 100%;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(236, 72, 153, 0.3);
+        border-radius: 12px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+        outline: none;
+        border-color: #ec4899;
+        box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+    }
+
+    /* Progress Steps */
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+    }
+
+    .step.active {
+        opacity: 1;
+    }
+
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(236, 72, 153, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .step.active .step-circle {
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        border-color: transparent;
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+    }
+
+    .step-text {
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+    .step.active .step-text {
+        color: #ec4899;
+    }
+
+    /* Image Upload Area */
+    .image-upload-area {
+        position: relative;
+    }
+
+    .image-upload-area input[type="file"] {
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px dashed rgba(236, 72, 153, 0.5);
+        cursor: pointer;
+    }
+
+    .upload-preview {
+        margin-top: 10px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .upload-preview img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid #ec4899;
+    }
+
+    /* Checkbox styling */
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: #ec4899;
+        cursor: pointer;
+    }
+
+    /* Form Steps Transition */
+    .form-step {
+        transition: all 0.3s ease;
+    }
+
+    .form-step.hidden {
+        display: none;
+    }
+</style>
+
+<script>
+    // Step navigation
+    let currentStep = 1;
+    const totalSteps = 4;
+    const steps = document.querySelectorAll('.step');
+    const formSteps = document.querySelectorAll('.form-step');
+
+    function updateSteps() {
+        // Update step indicators
+        steps.forEach((step, index) => {
+            if (index + 1 <= currentStep) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+
+        // Update form steps
+        formSteps.forEach(step => {
+            if (parseInt(step.dataset.step) === currentStep) {
+                step.classList.remove('hidden');
+            } else {
+                step.classList.add('hidden');
+            }
+        });
+
+        // Update summary on last step
+        if (currentStep === totalSteps) {
+            updateSummary();
+        }
+    }
+
+    function updateSummary() {
+        const summary = document.getElementById('formSummary');
+        if (summary) {
+            const name = document.querySelector('input[name="name"]')?.value || '—';
+            const category = document.querySelector('select[name="category"] option:checked')?.text || '—';
+            const version = document.querySelector('input[name="version"]')?.value || '—';
+            const fileSize = document.querySelector('input[name="file_size"]')?.value || '—';
+
+            summary.innerHTML = `
+                <div class="flex justify-between py-1"><span class="text-gray-400">APK nomi:</span> <span class="font-semibold">${name}</span></div>
+                <div class="flex justify-between py-1"><span class="text-gray-400">Kategoriya:</span> <span class="font-semibold">${category}</span></div>
+                <div class="flex justify-between py-1"><span class="text-gray-400">Versiya:</span> <span class="font-semibold">${version}</span></div>
+                <div class="flex justify-between py-1"><span class="text-gray-400">Hajmi:</span> <span class="font-semibold">${fileSize}</span></div>
+                <div class="flex justify-between py-1"><span class="text-gray-400">MOD:</span> <span class="font-semibold">${document.querySelector('input[name="is_mod"]')?.checked ? '✅ Ha' : '❌ Yo\'q'}</span></div>
+                <div class="flex justify-between py-1"><span class="text-gray-400">Tavsiya:</span> <span class="font-semibold">${document.querySelector('input[name="is_featured"]')?.checked ? '✅ Ha' : '❌ Yo\'q'}</span></div>
+            `;
+        }
+    }
+
+    // Next button handlers
+    document.querySelectorAll('.next-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateSteps();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Prev button handlers
+    document.querySelectorAll('.prev-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateSteps();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Initialize
+    updateSteps();
+
+    // Image preview
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Create preview
+                    const previewDiv = document.createElement('div');
+                    previewDiv.className = 'upload-preview';
+                    previewDiv.innerHTML = `
+                        <img src="${event.target.result}" class="w-20 h-20 object-cover rounded-lg border-2 border-pink-500">
+                        <button type="button" class="remove-preview absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full text-white text-xs">×</button>
+                    `;
+                    const container = input.parentElement;
+                    const oldPreview = container.querySelector('.upload-preview');
+                    if (oldPreview) oldPreview.remove();
+                    container.appendChild(previewDiv);
+
+                    previewDiv.querySelector('.remove-preview')?.addEventListener('click', () => {
+                        input.value = '';
+                        previewDiv.remove();
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+</script>
+{% endblock %}

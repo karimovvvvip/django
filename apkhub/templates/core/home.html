@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}APKHub Premium - Eng sifatli APKlar{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-20 mb-8">
+    <div class="absolute inset-0 bg-gradient-to-br from-orange-500/20 via-yellow-500/20 to-cyan-500/20"></div>
+    <div class="container mx-auto px-4 relative">
+        <div class="text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 bg-orange-500/20 border border-orange-500/50 rounded-full px-5 py-2 mb-6 animate-pulse">
+                <i class="fas fa-crown text-yellow-400"></i>
+                <span class="text-sm font-semibold">⭐ 50,000+ Foydalanuvchi | 10,000+ APK</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Eng sifatli <span class="gradient-text">APK</span>lar
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Xavfsiz, tez va ishonchli yuklab olish.
+                <span class="text-orange-400 font-bold">10,000+</span> Android ilovalar va o'yinlar!
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="{% url 'apk_manager:list' %}" class="neon-btn px-8 py-3 rounded-full font-semibold">
+                    <i class="fas fa-download"></i> Yuklab Olish
+                </a>
+                <a href="{% url 'apk_manager:list' %}?mod=true" class="border-2 border-green-500 hover:bg-green-500/20 px-8 py-3 rounded-full font-semibold transition">
+                    <i class="fas fa-bolt"></i> MOD APKlar
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<div class="container mx-auto px-4 -mt-10 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-card rounded-xl p-4 text-center">
+            <i class="fas fa-download text-3xl text-orange-400 mb-2"></i>
+            <p class="text-2xl font-bold" id="totalDownloads">0</p>
+            <p class="text-gray-400 text-sm">Yuklab olishlar</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+            <i class="fas fa-gamepad text-3xl text-green-400 mb-2"></i>
+            <p class="text-2xl font-bold" id="totalApps">0</p>
+            <p class="text-gray-400 text-sm">APKlar soni</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+            <i class="fas fa-users text-3xl text-yellow-400 mb-2"></i>
+            <p class="text-2xl font-bold">50K+</p>
+            <p class="text-gray-400 text-sm">Foydalanuvchilar</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+            <i class="fas fa-shield-alt text-3xl text-purple-400 mb-2"></i>
+            <p class="text-2xl font-bold">100%</p>
+            <p class="text-gray-400 text-sm">Xavfsizlik</p>
+        </div>
+    </div>
+</div>
+
+<!-- Categories Section (Kategoriyalar) -->
+<section class="container mx-auto px-4 py-16">
+    <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">
+            <i class="fas fa-th-large text-orange-400"></i> Kategoriyalar
+        </h2>
+        <p class="text-gray-400">Sizga kerakli APKni toping</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {% for cat in categories %}
+        <a href="{% url 'apk_manager:list' %}?category={{ cat.slug }}"
+           class="glass-card p-5 text-center hover:scale-105 transition-all duration-300 group">
+            <i class="{{ cat.icon|default:'fas fa-gamepad' }} text-4xl text-orange-400 mb-3 group-hover:animate-bounce block"></i>
+            <p class="font-bold text-sm">{{ cat.name }}</p>
+            <p class="text-xs text-gray-500 mt-1">{{ cat.apk_count }} ta APK</p>
+        </a>
+        {% empty %}
+        <div class="col-span-full text-center py-8">
+            <p class="text-gray-400">Kategoriyalar mavjud emas. Admin panelga kiring va kategoriya qo'shing.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Featured APKs Section -->
+<section class="container mx-auto px-4 py-16">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-3xl font-bold flex items-center gap-2">
+                <i class="fas fa-star text-yellow-500"></i> Tavsiya etilganlar
+            </h2>
+            <p class="text-gray-400 text-sm mt-1">Eng sifatli va tekshirilgan APKlar</p>
+        </div>
+        <a href="{% url 'apk_manager:list' %}" class="text-orange-400 hover:text-orange-300 transition">Hammasini ko'rish →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for apk in featured_apks %}
+        <div class="glass-card overflow-hidden group hover:scale-105 transition-all duration-300">
+            <a href="{% url 'apk_manager:detail' apk.slug %}">
+                <div class="relative h-48 overflow-hidden">
+                    {% if apk.icon %}
+                    <img src="{{ apk.icon.url }}" class="w-full h-full object-cover img-hover" alt="{{ apk.name }}">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-orange-500 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-download text-6xl text-white/50"></i>
+                    </div>
+                    {% endif %}
+                    {% if apk.is_mod %}
+                    <span class="absolute top-3 right-3 bg-green-500 text-black text-xs px-2 py-1 rounded-full font-bold">
+                        <i class="fas fa-bolt"></i> MOD
+                    </span>
+                    {% endif %}
+                    {% if apk.is_featured %}
+                    <span class="absolute top-3 left-3 bg-yellow-500 text-black text-xs px-2 py-1 rounded-full font-bold">
+                        <i class="fas fa-crown"></i> TOP
+                    </span>
+                    {% endif %}
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg mb-1 group-hover:text-orange-400 transition">{{ apk.name }}</h3>
+                    <div class="flex items-center gap-3 text-xs text-gray-400 mb-2">
+                        <span><i class="fas fa-code-branch"></i> {{ apk.version }}</span>
+                        <span><i class="fas fa-hdd"></i> {{ apk.file_size }}</span>
+                        <span><i class="fas fa-download"></i> {{ apk.download_count }}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm line-clamp-2 mb-3">{{ apk.short_description|truncatechars:80 }}</p>
+                    <button class="w-full bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 py-2 rounded-xl font-semibold transition download-btn"
+                            data-url="{{ apk.download_url }}">
+                        <i class="fas fa-download"></i> Yuklab olish
+                    </button>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-16">
+            <i class="fas fa-inbox text-6xl text-gray-600 mb-4"></i>
+            <p class="text-gray-400">Hozircha tavsiya etilgan APKlar yo'q</p>
+            <a href="/admin/" class="text-orange-400 hover:underline mt-2 inline-block">Admin panelga kirib APK qo'shing</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- New Releases Section -->
+<section class="container mx-auto px-4 py-16">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-3xl font-bold flex items-center gap-2">
+                <i class="fas fa-newspaper text-green-500"></i> Yangi qo'shilganlar
+            </h2>
+            <p class="text-gray-400 text-sm mt-1">Eng so'nggi yangilangan APKlar</p>
+        </div>
+        <a href="{% url 'apk_manager:list' %}?sort=-created_at" class="text-orange-400 hover:text-orange-300 transition">Hammasini ko'rish →</a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {% for apk in new_releases %}
+        <div class="glass-card p-3 text-center group hover:scale-105 transition">
+            <a href="{% url 'apk_manager:detail' apk.slug %}">
+                <div class="w-20 h-20 mx-auto rounded-xl overflow-hidden mb-2">
+                    {% if apk.icon %}
+                    <img src="{{ apk.icon.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-orange-500 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-download text-white text-2xl"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <h4 class="font-semibold text-sm group-hover:text-orange-400 transition line-clamp-1">{{ apk.name }}</h4>
+                <p class="text-xs text-gray-500">{{ apk.version }}</p>
+            </a>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 col-span-full text-center">Hozircha yangi APKlar yo'q</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- MOD APKs Section -->
+<section class="container mx-auto px-4 py-16">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-3xl font-bold flex items-center gap-2">
+                <i class="fas fa-magic text-purple-500"></i> MOD APKlar
+            </h2>
+            <p class="text-gray-400 text-sm mt-1">Cheksiz pul, ochiq xarakteristikalar va ko'p funksiyalar</p>
+        </div>
+        <a href="{% url 'apk_manager:list' %}?mod=true" class="text-orange-400 hover:text-orange-300 transition">Hammasini ko'rish →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for apk in mod_apks %}
+        <div class="glass-card overflow-hidden group hover:scale-105 transition">
+            <a href="{% url 'apk_manager:detail' apk.slug %}">
+                <div class="relative h-40 overflow-hidden">
+                    {% if apk.icon %}
+                    <img src="{{ apk.icon.url }}" class="w-full h-full object-cover img-hover" alt="{{ apk.name }}">
+                    {% else %}
+                    <div class="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-magic text-5xl text-white/50"></i>
+                    </div>
+                    {% endif %}
+                    <span class="absolute top-2 right-2 bg-purple-600 text-white text-xs px-2 py-1 rounded-full">
+                        <i class="fas fa-bolt"></i> MOD
+                    </span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-bold text-lg group-hover:text-purple-400 transition">{{ apk.name }}</h3>
+                    <p class="text-gray-400 text-xs">{{ apk.version }} • {{ apk.file_size }}</p>
+                    <p class="text-gray-500 text-sm line-clamp-2 mt-2">{{ apk.short_description|truncatechars:60 }}</p>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 col-span-full text-center">Hozircha MOD APKlar yo'q</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="container mx-auto px-4 py-16">
+    <div class="glass-card rounded-2xl p-8 md:p-12 text-center">
+        <div class="w-20 h-20 bg-gradient-to-r from-orange-500 to-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-bounce">
+            <i class="fab fa-telegram text-white text-4xl"></i>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Telegram kanalimizga obuna bo'ling!</h2>
+        <p class="text-gray-300 mb-6 max-w-2xl mx-auto">Eng so'nggi APK yangilanishlaridan birinchi bo'lib xabar toping va eksklyuziv MOD APKlarni qo'lga kiriting!</p>
+        <a href="#" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-yellow-500 hover:from-orange-600 hover:to-yellow-600 px-8 py-3 rounded-full font-semibold transition transform hover:scale-105">
+            <i class="fab fa-telegram"></i> Telegram'ga o'tish
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<script>
+    // Download button handler
+    document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const url = btn.getAttribute('data-url');
+            if (url && url !== 'None') {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuklanmoqda...';
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                    btn.innerHTML = '<i class="fas fa-download"></i> Yuklab olish';
+                }, 500);
+            } else {
+                alert("Download link mavjud emas! Iltimos, admin panelda link qo'shing.");
+            }
+        });
+    });
+
+    // Animate numbers
+    function animateNumber(element, target) {
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current).toLocaleString();
+            }
+        }, 20);
+    }
+
+    animateNumber(document.getElementById('totalDownloads'), 15234);
+    animateNumber(document.getElementById('totalApps'), {{ all_apks_count|default:0 }});
+</script>
+{% endblock %}
